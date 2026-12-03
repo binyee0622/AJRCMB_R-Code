@@ -1,0 +1,31 @@
+# R session artefacts
+.Rhistory
+.RData
+.Rapp.history
+.Rproj.user/
+*.Rproj
+
+# Large inputs fetched by scripts/download_inputs.sh (see docs/inputs.md)
+data/raw/
+*.parquet
+GSE*_series_matrix.txt.gz
+GSE*_RAW.tar
+GPL*.annot.gz
+*_FPKM_Normalized.txt
+hg38ToHg19.over.chain*
+Lung.v11.*
+COPD-8M-NJP.rds
+
+# Every .rds is excluded except the committed KEGG cache
+*.rds
+!data/reference/kegg_mmu_pathways.rds
+
+# Script outputs (regenerated when the scripts are run)
+output/
+output_clean/
+logs/
+cache/
+
+# OS
+.DS_Store
+Thumbs.db

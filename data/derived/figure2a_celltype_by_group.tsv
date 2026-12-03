@@ -1,0 +1,23 @@
+celltype	group	Freq
+Sensory	control-8m	1214
+A-fiber	control-8m	757
+C-fiber	control-8m	588
+Unknown	control-8m	70
+Adipocytes	control-8m	264
+Fibroblasts	control-8m	331
+Endothelial cells	control-8m	115
+Epithelial cells	control-8m	2
+Granulocytes	control-8m	147
+Monocytes/B Cells	control-8m	117
+T Cell	control-8m	15
+Sensory	copd-8m	691
+A-fiber	copd-8m	659
+C-fiber	copd-8m	412
+Unknown	copd-8m	57
+Adipocytes	copd-8m	165
+Fibroblasts	copd-8m	446
+Endothelial cells	copd-8m	112
+Epithelial cells	copd-8m	82
+Granulocytes	copd-8m	594
+Monocytes/B Cells	copd-8m	566
+T Cell	copd-8m	175
