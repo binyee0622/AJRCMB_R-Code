@@ -83,8 +83,8 @@ local({
   f <- sub("^--file=", "", args[grep("^--file=", args)])
   if (length(f) == 1 && file.exists(f)) {
     setwd(dirname(normalizePath(f)))
-  } else if (dir.exists("~/MAP2_R")) {
-    setwd("~/MAP2_R")
+  } else if (nzchar(Sys.getenv("MAP2R_DIR", unset = ""))) {
+    setwd(Sys.getenv("MAP2R_DIR"))
   } else {
     cat(">>> WARNING: could not locate the script directory; using", getwd(), "\n")
   }

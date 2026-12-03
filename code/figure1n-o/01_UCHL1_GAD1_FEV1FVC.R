@@ -16,7 +16,17 @@ suppressPackageStartupMessages({
 })
 
 ## ------------------------------------------------------------------ setup --
-proj_dir <- "/data/share_data/public/wd/liubingyi/MAP2_R/figure 1n-o"
+## Resolve the project directory from the script location so the pipeline runs
+## from any checkout; MAP2R_DIR overrides it.
+get_script_dir <- function() {
+  args <- commandArgs(trailingOnly = FALSE)
+  hit <- grep("^--file=", args, value = TRUE)
+  if (length(hit) == 1L) return(dirname(normalizePath(sub("^--file=", "", hit))))
+  getwd()
+}
+proj_dir <- Sys.getenv("MAP2R_DIR", unset = "")
+if (!nzchar(proj_dir)) proj_dir <- get_script_dir()
+setwd(proj_dir)
 data_dir <- file.path(proj_dir, "data")
 out_dir  <- file.path(proj_dir, "output")
 dir.create(out_dir, recursive = TRUE, showWarnings = FALSE)

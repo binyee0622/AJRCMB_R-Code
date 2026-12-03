@@ -34,8 +34,16 @@ suppressPackageStartupMessages({
 })
 
 # Working directory: the folder that holds the Seurat object and that receives
-# every output file.
-PROJECT_DIR <- "/data/share_data/public/wd/liubingyi/MAP2_R/figure2b-c"
+# every output file. Defaults to the directory of this script; override with
+# the MAP2R_DIR environment variable when the object lives elsewhere.
+get_script_dir <- function() {
+  args <- commandArgs(trailingOnly = FALSE)
+  hit <- grep("^--file=", args, value = TRUE)
+  if (length(hit) == 1L) return(dirname(normalizePath(sub("^--file=", "", hit))))
+  getwd()
+}
+PROJECT_DIR <- Sys.getenv("MAP2R_DIR", unset = "")
+if (!nzchar(PROJECT_DIR)) PROJECT_DIR <- get_script_dir()
 setwd(PROJECT_DIR)
 
 # All tunable values live in one list, so the figure can be adjusted without

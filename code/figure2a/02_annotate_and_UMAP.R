@@ -22,11 +22,27 @@ suppressPackageStartupMessages({
 })
 
 ## ---- 0. paths ---------------------------------------------------------------
-root    <- "/data/share_data/public/wd/liubingyi/MAP2_R"
-fig_dir <- file.path(root, "figure2a")
-in_rds  <- file.path(root, "figure2b-c", "COPD-8M-NJP.rds")
-out_dir <- file.path(fig_dir, "output_clean")
+## Resolve paths relative to this script so the pipeline runs from any checkout.
+## Override with the environment variables SEURAT_RDS / OUT_DIR if the inputs
+## live elsewhere.
+get_script_dir <- function() {
+  args <- commandArgs(trailingOnly = FALSE)
+  hit <- grep("^--file=", args, value = TRUE)
+  if (length(hit) == 1L) return(dirname(normalizePath(sub("^--file=", "", hit))))
+  getwd()
+}
+
+fig_dir <- get_script_dir()
+setwd(fig_dir)
+
+in_rds  <- Sys.getenv("SEURAT_RDS", unset = file.path(fig_dir, "COPD-8M-NJP.rds"))
+out_dir <- Sys.getenv("OUT_DIR",    unset = file.path(fig_dir, "output_clean"))
 dir.create(out_dir, showWarnings = FALSE, recursive = TRUE)
+
+if (!file.exists(in_rds)) {
+  stop("Seurat object not found: ", in_rds,
+       "\nSee docs/inputs.md for how to obtain it, or set SEURAT_RDS.")
+}
 set.seed(42)
 
 ## ---- 1. contamination filter ------------------------------------------------
