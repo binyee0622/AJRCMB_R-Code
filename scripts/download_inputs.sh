@@ -83,6 +83,25 @@ variables at the top of code/figure2a/01_preprocess_and_integrate.R to your
 local copies.
 EOF
 
+# ------------------------------------------------- Xenium: figure 2g-l --------
+say "GSE313006 Xenium sections (figure 2g-l)"
+cat <<'EOF'
+Four COPD TMA sections. Only the expression matrix and cell metadata are needed;
+the morphology images (14-19 GB each) and the transcripts table are not used.
+
+  <sample>_cells.csv.gz
+  <sample>_matrix.mtx.gz
+  <sample>_barcodes.tsv.gz
+  <sample>_features.tsv.gz
+  <sample>_cell_boundaries.parquet   (optional)
+
+Download them from the GEO supplementary files of the GSM you want, e.g.
+
+  https://ftp.ncbi.nlm.nih.gov/geo/samples/GSM9358nnn/GSM9358872/suppl/
+
+The scripts default to GSM9358872_COPD_TMA2; override with XENIUM_SAMPLE.
+EOF
+
 # --------------------------------------------------------- Seurat object: 2a --
 say "COPD-8M-NJP.rds (figure 2a annotation, figure 2b-c GSVA)"
 cat <<'EOF'

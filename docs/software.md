@@ -66,6 +66,26 @@ the reported results were produced with.
 | circlize | 0.4.16 |
 | igraph | 2.1.4 |
 
+## code/figure2g-l
+
+| Package | Version |
+|---|---|
+| SpatialExperiment | 1.18.0 |
+| scran | 1.38.1 |
+| scater | 1.38.1 |
+| scuttle | 1.20.0 |
+| bluster | 1.20.0 |
+| BiocNeighbors | 2.4.0 |
+| BiocParallel | 1.44.0 |
+| igraph | 2.3.3 |
+| FNN | 1.1.4.1 |
+| pheatmap | 1.0.13 |
+| data.table | 1.18.4 |
+| Matrix | 1.7.6 |
+
+`arrow` is optional: it is only used to read the cell-boundary parquet for
+polygon overlays, and the scripts run without it.
+
 ## Notes
 
 - `figure2a/02_annotate_and_UMAP.R` needs no Bioconductor packages beyond Seurat.

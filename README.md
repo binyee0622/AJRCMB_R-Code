@@ -30,6 +30,7 @@ docs/                 notes on inputs, outputs and software versions
 | `code/figure1n-o` | 1n–1o | GSE76925 probe matrix, UCHL1/GAD1 correlation with FEV1/FVC |
 | `code/figure2a` | 2a | Mouse trigeminal ganglion scRNA-seq: QC, integration, clustering, cell-type annotation, UMAP |
 | `code/figure2b-c` | 2b–2c | Map2⁺ neuron subset, GSVA against KEGG mouse pathways, heat map and pathway violins |
+| `code/figure2g-l` | 2g–2l | Xenium spatial transcriptomics of COPD lung tissue: QC, spatial Louvain clustering, region re-clustering and marker genes |
 
 ## Required inputs
 
@@ -44,6 +45,8 @@ and where to obtain them. In short:
 | `figure2a/01_preprocess_and_integrate.R` | 10x matrices `Con_8m_NJP/`, `COPD_8m_NJP/` | — | study data |
 | `figure2a/02_annotate_and_UMAP.R` | `COPD-8M-NJP.rds` (165 MB) | — | output of `01_preprocess_and_integrate.R` |
 | `figure2b-c/01_GSVA_heatmap_violin.R` | `COPD-8M-NJP.rds` | — | same object |
+| `figure2g-l/01_xenium_load_qc_cluster.R` | `<sample>_cells.csv.gz`, `_matrix.mtx.gz`, `_barcodes.tsv.gz`, `_features.tsv.gz` | 24–51 MB per section | GEO GSE313006 |
+| `figure2g-l/02_redbox_recluster.R` | `sfe_filtered.rds` | — | output of `01_xenium_load_qc_cluster.R` |
 
 `COPD-8M-NJP.rds` is a Seurat object of 7,985 cells and 2,000 integrated
 features. It is available from the corresponding author on request; the object
@@ -74,11 +77,24 @@ PARAMS <- list(
 export OPENGWAS_JWT="<your token>"
 ```
 
+The spatial scripts take the section and the region from environment variables:
+
+```bash
+XENIUM_SAMPLE=GSM9358872_COPD_TMA2 \
+  Rscript code/figure2g-l/01_xenium_load_qc_cluster.R
+
+Rscript code/figure2g-l/02_redbox_recluster.R
+```
+
+`01_xenium_load_qc_cluster.R` writes `sfe_filtered.rds`, which
+`02_redbox_recluster.R` reads. The region of interest is a rectangle in image
+coordinates set at the top of the second script.
+
 ## Software
 
 R 4.5.3. Package versions per figure are listed in `docs/software.md`.
 The main dependencies are Seurat 5.5.1, limma, GSVA, clusterProfiler,
-TwoSampleMR, coloc and ggplot2.
+TwoSampleMR, coloc, SpatialExperiment, scran and ggplot2.
 
 ## Results already included
 

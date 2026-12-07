@@ -74,9 +74,43 @@ Set the object path in the `PARAMS` block:
 PARAMS <- list(seurat_rds = "COPD-8M-NJP.rds", ...)
 ```
 
+## code/figure2g-l — Figure 2g–2l
+
+Xenium spatial transcriptomics, GEO GSE313006. Four COPD TMA sections are
+available; the scripts work on one section at a time.
+
+| File | Size | Where to get it |
+|---|---|---|
+| `<sample>_cells.csv.gz` | 12–18 MB | GEO GSE313006, per-GSM supplementary |
+| `<sample>_matrix.mtx.gz` | 24–51 MB | same |
+| `<sample>_barcodes.tsv.gz` | 0.9–1.3 MB | same |
+| `<sample>_features.tsv.gz` | 4 KB | same |
+| `<sample>_cell_boundaries.parquet` | 20–29 MB | same, optional |
+| `<sample>_transcripts.parquet` | 181–410 MB | same, not used by these scripts |
+| `sfe_filtered.rds` | — | output of `01_xenium_load_qc_cluster.R` |
+
+`<sample>` is `GSM9358871_COPD_TMA1` … `GSM9358874_COPD_TMA4`. The default in
+the script is `GSM9358872_COPD_TMA2`, the section the region of interest in
+`02_redbox_recluster.R` was annotated on. Change it with `XENIUM_SAMPLE`.
+
+Only the first four files are needed. The morphology images
+(`*_morphology.ome.tif.gz`, 14–19 GB each) and the transcripts table are not
+used and do not need to be downloaded.
+
+The region of interest in `02_redbox_recluster.R` is a rectangle in image
+coordinates:
+
+```r
+red_box_x_range <- c(0, 3750)
+red_box_y_range <- c(10180, 13000)
+```
+
+Adjust these if you analyse a different section or a different region.
+
 ## Why the big files are not in the repository
 
 GitHub rejects files above 100 MB and recommends staying under 50 MB. The Seurat
-object (165 MB) and the GTEx parquet (91 MB) both exceed that, and this server
-has no `git-lfs`. They are therefore fetched or requested separately, and
-`scripts/download_inputs.sh` automates everything that is publicly available.
+object (165 MB), the GTEx parquet (91 MB) and the Xenium morphology images
+(14–19 GB) all exceed that, and this server has no `git-lfs`. They are therefore
+fetched or requested separately, and `scripts/download_inputs.sh` automates
+everything that is publicly available.
